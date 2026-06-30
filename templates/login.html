@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-container reveal">
+    <div class="login-left">
+        <div class="auth-card">
+            <div class="auth-intro">
+                <div class="icon-pill"><i class="fa-solid fa-lock"></i></div>
+                <div>
+                    <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Secure access</span>
+                    <h2>Welcome back</h2>
+                    <p>Sign in to manage attendance with confidence.</p>
+                </div>
+            </div>
+            <img src="{{ url_for('static', filename='images/hero.png') }}" alt="FaceTrack AI">
+        </div>
+    </div>
+
+    <div class="login-right">
+        <span class="eyebrow"><i class="fa-solid fa-right-to-bracket"></i> Login</span>
+        <h2>Access your workspace</h2>
+        <p>Use your credentials to continue.</p>
+
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label><i class="fa-solid fa-user"></i> Username</label>
+                <input type="text" name="username" placeholder="Enter Username" required>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fa-solid fa-key"></i> Password</label>
+                <div class="password-box">
+                    <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                    <span class="toggle-password" onclick="togglePassword()"><i class="fa-solid fa-eye"></i></span>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn"><i class="fa-solid fa-arrow-right"></i> Login</button>
+        </form>
+
+        <p class="register-link">Don't have an account? <a href="/register">Register</a></p>
+    </div>
+</div>
+
+<script>
+function togglePassword(){
+    var password=document.getElementById("password");
+    if(password.type==="password"){
+        password.type="text";
+    }
+    else{
+        password.type="password";
+    }
+}
+</script>
+
+{% endblock %}

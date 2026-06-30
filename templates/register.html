@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-container reveal">
+    <div class="login-left">
+        <div class="auth-card">
+            <div class="auth-intro">
+                <div class="icon-pill"><i class="fa-solid fa-user-plus"></i></div>
+                <div>
+                    <span class="eyebrow"><i class="fa-solid fa-id-card"></i> Student onboarding</span>
+                    <h2>Create a profile</h2>
+                    <p>Register a new student in a polished, product-grade flow.</p>
+                </div>
+            </div>
+            <img src="{{ url_for('static', filename='images/hero.png') }}" alt="FaceTrack AI">
+        </div>
+    </div>
+
+    <div class="login-right">
+        <span class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> Register</span>
+        <h2>Register student</h2>
+        <p>Create a new student account.</p>
+
+        <form action="/register" method="POST">
+            <div class="input-group">
+                <label><i class="fa-solid fa-user"></i> Full Name</label>
+                <input type="text" name="name" placeholder="Enter Full Name" required>
+            </div>
+            <div class="input-group">
+                <label><i class="fa-solid fa-hashtag"></i> Roll Number</label>
+                <input type="text" name="roll" placeholder="Enter Roll Number" required>
+            </div>
+            <div class="input-group">
+                <label><i class="fa-solid fa-envelope"></i> Email</label>
+                <input type="email" name="email" placeholder="Enter Email" required>
+            </div>
+            <div class="input-group">
+                <label><i class="fa-solid fa-building-columns"></i> Department</label>
+                <input type="text" name="department" placeholder="ECE / CSE / IT" required>
+            </div>
+            <button type="submit" class="login-btn"><i class="fa-solid fa-paper-plane"></i> Register Student</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

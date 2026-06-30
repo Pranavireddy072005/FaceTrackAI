@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="students-page reveal">
+    <div class="section-heading">
+        <h1>Attendance Reports</h1>
+        <p>Search records and export polished reports quickly.</p>
+    </div>
+
+    <div class="report-actions">
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search Student..." onkeyup="searchTable()">
+        </div>
+        <div class="report-actions-group">
+            <a href="/export_csv" class="btn btn-success"><i class="fa-solid fa-file-csv"></i> Export CSV</a>
+            <a href="/export_pdf" class="btn btn-danger"><i class="fa-solid fa-file-pdf"></i> Export PDF</a>
+        </div>
+    </div>
+
+    <div class="table-shell">
+        <table id="reportTable">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% if records %}
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.student_id }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.roll }}</td>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.time }}</td>
+                    <td><span class="status-present">{{ record.status }}</span></td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6">No Attendance Records Found</td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toUpperCase();
+    let table = document.getElementById("reportTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let cols = rows[i].getElementsByTagName("td");
+        let found = false;
+
+        for (let j = 0; j < cols.length; j++) {
+            if (cols[j]) {
+                let value = cols[j].textContent;
+                if (value.toUpperCase().indexOf(filter) > -1) {
+                    found = true;
+                    break;
+                }
+            }
+        }
+
+        rows[i].style.display = found ? "" : "none";
+    }
+}
+</script>
+
+{% endblock %}

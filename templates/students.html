@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="students-page reveal">
+    <div class="section-heading">
+        <h1>Registered Students</h1>
+        <p>Manage student profiles and capture attendance moments instantly.</p>
+    </div>
+
+    <div class="table-shell">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.roll }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.department }}</td>
+
+                    <td class="action-buttons">
+                        <a href="/edit_student/{{ student.id }}" class="edit-btn"><i class="fa-solid fa-pen"></i> Edit</a>
+                        <a href="/capture_face/{{ student.roll }}" class="capture-btn"><i class="fa-solid fa-camera"></i> Capture</a>
+                        <a href="/delete_student/{{ student.id }}" class="delete-btn" onclick="return confirm('Delete this student?')"><i class="fa-solid fa-trash"></i> Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

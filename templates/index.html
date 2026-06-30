@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero reveal">
+    <div class="hero-left">
+        <img src="{{ url_for('static', filename='images/hero.png') }}" class="hero-logo" alt="Hero">
+    </div>
+
+    <div class="hero-right">
+        <span class="eyebrow"><i class="fa-solid fa-rocket"></i> Startup-ready attendance</span>
+        <h1>
+            AI-Powered <br>
+            <span>Face Recognition</span><br>
+            Attendance System
+        </h1>
+        <p>
+            Smart • Secure • Automated • Built for modern teams.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/login" class="btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a href="/register" class="btn-secondary"><i class="fa-solid fa-user-plus"></i> Register Student</a>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <strong>98.7%</strong>
+                <span>Accuracy</span>
+            </div>
+            <div class="stat-card">
+                <strong>24/7</strong>
+                <span>Automation</span>
+            </div>
+            <div class="stat-card">
+                <strong>4.9/5</strong>
+                <span>Experience</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features reveal">
+    <div class="section-heading">
+        <h2>Why Choose FaceTrack AI?</h2>
+        <p>Premium workflow orchestration for modern campuses and teams.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="card">
+            <i class="fa-solid fa-camera"></i>
+            <h3>Face Recognition</h3>
+            <p>Accurate face detection and recognition.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Secure & Reliable</h3>
+            <p>Highly secure attendance system.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Real-Time Attendance</h3>
+            <p>Instant attendance marking.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Analytics & Reports</h3>
+            <p>Detailed attendance reports.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-users"></i>
+            <h3>Student Management</h3>
+            <p>Easily manage student records.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Face Verification</h3>
+            <p>Advanced AI ensures accurate identity verification.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

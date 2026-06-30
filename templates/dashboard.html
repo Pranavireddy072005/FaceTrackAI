@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="section-heading dashboard-heading">
+        <h1>📊 Operations Dashboard</h1>
+        <p>Realtime attendance insights with a startup-grade experience.</p>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="dash-card">
+            <i class="fa-solid fa-users"></i>
+            <h2>{{ total_students }}</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="dash-card">
+            <i class="fa-solid fa-user-check"></i>
+            <h2>{{ present }}</h2>
+            <p>Present Today</p>
+        </div>
+
+        <div class="dash-card">
+            <i class="fa-solid fa-user-xmark"></i>
+            <h2>{{ absent }}</h2>
+            <p>Absent Today</p>
+        </div>
+
+        <div class="dash-card">
+            <i class="fa-solid fa-percent"></i>
+            <h2>{{ attendance }}%</h2>
+            <p>Today's Attendance</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="camera-box">
+
+            <div>
+                <h2>
+                    <i class="fa-solid fa-video"></i>
+                    Face Recognition
+                </h2>
+
+                <p>
+                    Launch a fresh capture session and automatically
+                    mark attendance using AI.
+                </p>
+            </div>
+
+            <a href="/start_attendance" class="btn-primary">
+                <i class="fa-solid fa-play"></i>
+                Start Face Recognition
+            </a>
+
+        </div>
+
+        <div class="chart-card" id="attendanceStats" data-present="{{ present }}" data-absent="{{ absent }}">
+
+            <canvas id="attendanceChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartCanvas = document.getElementById("attendanceChart");
+    const chartStats = document.getElementById("attendanceStats");
+
+    if (chartCanvas && chartStats && typeof Chart !== "undefined") {
+
+        const present = Number(chartStats.getAttribute("data-present") || 0);
+        const absent = Number(chartStats.getAttribute("data-absent") || 0);
+
+        new Chart(chartCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+
+                    "Present",
+
+                    "Absent"
+
+                ],
+
+                datasets: [
+
+                    {
+
+                        data: [present, absent],
+
+                        backgroundColor: [
+
+                            "#22c55e",
+
+                            "#ef4444"
+
+                        ],
+
+                        borderWidth: 0
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom"
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

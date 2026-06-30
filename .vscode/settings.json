@@ -1,0 +1,28 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "venv": true,
+    "dataset": true,
+    "uploads": true
+  },
+  "search.exclude": {
+    "venv": true,
+    "dataset": true,
+    "uploads": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+  "files.watcherExclude": {
+    "venv/**": true,
+    "dataset/**": true,
+    "uploads/**": true
+  },
+  "python.analysis.exclude": [
+    "**/venv/**",
+    "**/dataset/**",
+    "**/uploads/**"
+  ]
+}
